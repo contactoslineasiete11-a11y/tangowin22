@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TANGOWIN - Líneas de Atención</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Arial", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(34, 211, 238, 0.25), transparent 35%),
+        linear-gradient(180deg, #031827 0%, #06111d 55%, #020912 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .bg-icons span {
+      position: fixed;
+      font-size: 42px;
+      opacity: 0.06;
+      animation: float 10s infinite ease-in-out;
+      z-index: 0;
+      color: #7dd3fc;
+    }
+
+    .bg-icons span:nth-child(1) { top: 12%; left: 6%; animation-delay: 0s; }
+    .bg-icons span:nth-child(2) { top: 38%; right: 10%; animation-delay: 2s; }
+    .bg-icons span:nth-child(3) { bottom: 20%; left: 12%; animation-delay: 4s; }
+    .bg-icons span:nth-child(4) { bottom: 10%; right: 16%; animation-delay: 1s; }
+    .bg-icons span:nth-child(5) { top: 18%; right: 22%; animation-delay: 3s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-22px) rotate(8deg); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 18px 80px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(5, 25, 40, 0.82);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 24px;
+      padding: 38px 28px 34px;
+      box-shadow:
+        0 0 35px rgba(14, 165, 233, 0.25),
+        inset 0 0 20px rgba(125, 211, 252, 0.04);
+      backdrop-filter: blur(14px);
+      text-align: center;
+    }
+
+    .logo-circle {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 2px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #facc15;
+      font-size: 34px;
+      font-weight: 900;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .brand-small {
+      letter-spacing: 9px;
+      color: #bae6fd;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      line-height: 1;
+      color: #e0f2fe;
+      letter-spacing: 3px;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: #facc15;
+      font-style: italic;
+      letter-spacing: 2px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .divider {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+      margin: 18px auto 24px;
+    }
+
+    .pill {
+      display: inline-block;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #facc15;
+      padding: 8px 24px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+      background: rgba(14, 165, 233, 0.08);
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 31px;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 22px;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.18);
+    }
+
+    .select-box {
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      border-radius: 16px;
+      padding: 21px 16px;
+      margin-bottom: 22px;
+      background: rgba(2, 132, 199, 0.08);
+    }
+
+    .select-box p {
+      color: #facc15;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 900;
+      margin-bottom: 11px;
+    }
+
+    .select-box h2 {
+      color: #e0f2fe;
+      font-family: Georgia, serif;
+      font-size: 30px;
+      letter-spacing: 2px;
+    }
+
+    .description {
+      color: #a5f3fc;
+      opacity: 0.82;
+      line-height: 1.6;
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 17px 18px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 13px;
+      transition: 0.25s ease;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #02111f;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.75);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #e0f2fe;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .lineas-whatsapp {
+      display: none;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .lineas-whatsapp.active {
+      display: block;
+    }
+
+    .linea-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: #e0f2fe;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: 0.25s ease;
+    }
+
+    .linea-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bonus {
+      margin-top: 8px;
+      color: #facc15;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-text {
+      margin-top: 22px;
+      color: rgba(186, 230, 253, 0.45);
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 48px;
+      width: 58px;
+      height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: white;
+      font-size: 31px;
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.65);
+      z-index: 10;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 34px;
+      background: rgba(2, 10, 20, 0.96);
+      border-top: 1px solid rgba(56, 189, 248, 0.35);
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      z-index: 8;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .ticker {
+      white-space: nowrap;
+      animation: scroll 18s linear infinite;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(100%); }
+      to { transform: translateX(-100%); }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        align-items: flex-start;
+        padding-top: 24px;
+      }
+
+      .card {
+        padding: 30px 20px 28px;
+        border-radius: 22px;
+      }
+
+      .brand {
+        font-size: 34px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .select-box h2 {
+        font-size: 25px;
+      }
+
+      .btn {
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      .whatsapp-float {
+        width: 54px;
+        height: 54px;
+        bottom: 48px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-icons">
+    <span>♠</span>
+    <span>◆</span>
+    <span>♣</span>
+    <span>♥</span>
+    <span>★</span>
+  </div>
+
+  <main class="page">
+    <section class="card">
+
+      <div class="logo-circle">T</div>
+
+      <div class="brand-small">CLUB</div>
+      <div class="brand">TANGOWIN</div>
+      <div class="subtitle">Casino Online</div>
+
+      <div class="divider"></div>
+
+      <div class="pill">LÍNEAS DE ATENCIÓN TANGOWIN</div>
+
+      <h1>¿PERDISTE NUESTRO<br>CONTACTO?</h1>
+
+      <div class="select-box">
+        <p>ELEGÍ UNA LÍNEA DISPONIBLE</p>
+        <h2>CLUB TANGOWIN</h2>
+      </div>
+
+      <p class="description">
+        Si perdiste nuestro número, tocá una línea disponible
+        y volvé a escribirnos por WhatsApp.
+      </p>
+
+      <button class="btn btn-primary" onclick="mostrarLineas()">
+        VER LÍNEAS DE WHATSAPP
+      </button>
+
+      <div class="lineas-whatsapp" id="lineasWhatsapp">
+        <a class="linea-btn" href="https://wa.me/595992461618?text=Hola%2C%20quiero%20comunicarme%20con%20TANGOWIN" target="_blank">
+          LÍNEA 1 · +595 992 461 618
+        </a>
+
+        <a class="linea-btn" href="https://wa.me/595991993870?text=Hola%2C%20quiero%20comunicarme%20con%20TANGOWIN" target="_blank">
+          LÍNEA 2 · +595 991 993 870
+        </a>
+
+        <a class="linea-btn" href="https://wa.me/595976567094?text=Hola%2C%20quiero%20comunicarme%20con%20TANGOWIN" target="_blank">
+          LÍNEA 3 · +595 976 567 094
+        </a>
+
+        <a class="linea-btn" href="https://wa.me/595992953700?text=Hola%2C%20quiero%20comunicarme%20con%20TANGOWIN" target="_blank">
+          LÍNEA 4 · +595 992 953 700
+        </a>
+      </div>
+
+      <button class="btn btn-secondary" onclick="abrirWebchat()">
+        ABRIR WEBCHAT
+      </button>
+
+      <div class="bonus">🎁 10% EN TODAS TUS CARGAS DESDE AQUÍ</div>
+
+      <div class="footer-text">TANGOWIN · ATENCIÓN ACTIVA</div>
+
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/595992461618?text=Hola%2C%20quiero%20comunicarme%20con%20TANGOWIN" target="_blank">
+    ☎
+  </a>
+
+  <div class="bottom-bar">
+    <div class="ticker">
+      ◆ CARGA SIN LÍMITES &nbsp;&nbsp;&nbsp; ◆ RETIRO SIN LÍMITES &nbsp;&nbsp;&nbsp; ◆ ATENCIÓN 24HS &nbsp;&nbsp;&nbsp; ◆ LÍNEAS VIP &nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <script>
+    function mostrarLineas() {
+      const lineas = document.getElementById("lineasWhatsapp");
+      lineas.classList.toggle("active");
+    }
+
+    function abrirWebchat() {
+      if (typeof rw === "function") {
+        rw("open");
+      } else {
+        alert("El webchat está cargando. Esperá unos segundos y volvé a tocar el botón.");
+      }
+    }
+  </script>
+
+  <!-- Webchat Widget -->
+  <script>
+    (function(w,d,s,o,f,js,fjs){
+      w['RedesWebchat']=o;w[o]=w[o]||function(){(w[o].q=w[o].q||[]).push(arguments)};
+      js=d.createElement(s);fjs=d.getElementsByTagName(s)[0];
+      js.id=o;js.src=f;js.async=1;fjs.parentNode.insertBefore(js,fjs);
+    }(window,document,'script','rw','https://central.redeslink.app/widget.js'));
+
+    rw('init', {
+      organizationId: '4d17812b-73ca-4765-b921-2384babf1689',
+      accountId: '80790f73-fbfc-45a3-92e9-c5e659e16817'
+    });
+  </script>
+
+</body>
+</html>
